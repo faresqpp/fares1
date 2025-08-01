@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة طعام المطعم</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- صفحة اختيار نوع المستخدم -->
+    <div id="userSelection" class="container">
+        <div class="header">
+            <h1>🍽️ مرحباً بكم في مطعمنا</h1>
+            <p>اختر نوع المستخدم للمتابعة</p>
+        </div>
+        <div class="user-buttons">
+            <button class="btn btn-admin" onclick="showAdminLogin()">
+                👨‍💼 دخول المدير
+            </button>
+            <button class="btn btn-customer" onclick="showCustomerMenu()">
+                👤 دخول الزبون
+            </button>
+        </div>
+    </div>
+
+    <!-- صفحة دخول المدير -->
+    <div id="adminLogin" class="container hidden">
+        <div class="header">
+            <h2>🔐 دخول المدير</h2>
+        </div>
+        <div class="login-form">
+            <input type="password" id="adminPassword" placeholder="كلمة المرور" class="input-field">
+            <button class="btn btn-primary" onclick="adminLogin()">دخول</button>
+            <button class="btn btn-secondary" onclick="backToSelection()">رجوع</button>
+        </div>
+        <div id="loginError" class="error-message hidden">كلمة المرور غير صحيحة!</div>
+    </div>
+
+    <!-- صفحة إدارة المدير -->
+    <div id="adminPanel" class="container hidden">
+        <div class="header">
+            <h2>🛠️ لوحة تحكم المدير</h2>
+            <button class="btn btn-logout" onclick="logout()">تسجيل خروج</button>
+        </div>
+        
+        <!-- إضافة صنف جديد -->
+        <div class="admin-section">
+            <h3>إضافة صنف جديد</h3>
+            <div class="add-item-form">
+                <input type="text" id="itemName" placeholder="اسم الصنف" class="input-field">
+                <input type="number" id="itemPrice" placeholder="السعر" class="input-field" step="0.01">
+                <textarea id="itemDescription" placeholder="وصف الصنف (اختياري)" class="input-field"></textarea>
+                <button class="btn btn-success" onclick="addMenuItem()">إضافة الصنف</button>
+            </div>
+        </div>
+
+        <!-- قائمة الأصناف الحالية -->
+        <div class="admin-section">
+            <h3>الأصناف الحالية</h3>
+            <div id="adminMenuList" class="menu-list"></div>
+        </div>
+    </div>
+
+    <!-- صفحة الزبون -->
+    <div id="customerMenu" class="container hidden">
+        <div class="header">
+            <h2>🍽️ قائمة الطعام</h2>
+            <button class="btn btn-secondary" onclick="backToSelection()">رجوع</button>
+        </div>
+        
+        <div class="menu-container">
+            <div id="menuItems" class="menu-items"></div>
+            
+            <!-- سلة الطلبات -->
+            <div class="order-summary">
+                <h3>🛒 طلباتك</h3>
+                <div id="orderItems" class="order-items"></div>
+                <div class="total-section">
+                    <div class="total-price">
+                        المجموع الكلي: <span id="totalPrice">0.00</span> ريال
+                    </div>
+                    <button class="btn btn-primary" onclick="showInvoice()" id="checkoutBtn" disabled>
+                        عرض الفاتورة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة الفاتورة -->
+    <div id="invoicePage" class="container hidden">
+        <div class="header">
+            <h2>🧾 الفاتورة النهائية</h2>
+        </div>
+        
+        <div class="invoice">
+            <div class="invoice-header">
+                <h3>مطعم الذواقة</h3>
+                <p>التاريخ: <span id="invoiceDate"></span></p>
+                <p>رقم الطاولة: <span id="tableNumber"></span></p>
+            </div>
+            
+            <div class="invoice-items">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الصنف</th>
+                            <th>الكمية</th>
+                            <th>السعر</th>
+                            <th>المجموع</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoiceItemsList">
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="invoice-total">
+                <div class="total-row">
+                    <span>المجموع الفرعي:</span>
+                    <span id="invoiceSubtotal">0.00 ريال</span>
+                </div>
+                <div class="total-row">
+                    <span>ضريبة القيمة المضافة (15%):</span>
+                    <span id="invoiceTax">0.00 ريال</span>
+                </div>
+                <div class="total-row final-total">
+                    <span>المجموع النهائي:</span>
+                    <span id="invoiceFinalTotal">0.00 ريال</span>
+                </div>
+            </div>
+            
+            <div class="invoice-actions">
+                <button class="btn btn-primary" onclick="printInvoice()">طباعة الفاتورة</button>
+                <button class="btn btn-success" onclick="newOrder()">طلب جديد</button>
+                <button class="btn btn-secondary" onclick="backToMenu()">رجوع للقائمة</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
